@@ -3,7 +3,7 @@
   "extends": ["config:best-practices", "schedule:weekly", "customManagers:githubActionsVersions"],
   "timezone": "Asia/Singapore",
   "description": [
-    "Renovate automerges only after every check on the pull request passes. platformAutomerge stays false because GitHub's native automerge waits only for the checks main requires, and most of these repositories require none.",
+    "platformAutomerge stays false so Renovate waits for all PR checks, including those GitHub doesn't require.",
     "Major updates are not automerged; a repository lists a dependency whose major it may automerge, with the check that exercises it."
   ],
   "platformAutomerge": false,
