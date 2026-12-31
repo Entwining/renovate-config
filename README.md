@@ -4,15 +4,13 @@ Shared [Renovate](https://docs.renovatebot.com/) configuration for Entwining rep
 
 ## Group dependency updates
 
-The [preset](default.json) groups routine updates into pull requests that merge after all checks pass. Linters, TypeScript, Bun, and Pi have their own groups. Major and other breaking updates wait for review.
+The [preset](default.json) groups version updates in one pull request per repository. It merges automatically only when every update allows it and all checks pass. Breaking updates normally hold the batch for review.
 
-Compatible 0.x crate patches use a separate update bucket. A pending breaking minor does not hide them. GitHub Actions updates are not yet classified as breaking by Renovate.
+Renovate picks the newest eligible version, so a breaking 0.x minor can supersede a compatible patch. Security alerts and scheduled lock file maintenance stay separate.
 
 ## Wait before updating
 
 Renovate proposes updates weekly by default. New releases normally wait seven days. Claude Code and Pi releases wait one day.
-
-The [release-age rules](default.json) handle sources and update types without release timestamps. Repositories can override the schedule and add their own groups.
 
 ## Use the preset
 

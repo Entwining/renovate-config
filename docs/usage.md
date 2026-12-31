@@ -11,9 +11,7 @@ Put repository-specific presets after `github>Entwining/renovate-config` in `ext
 }
 ```
 
-A repository adds its own groups and the breaking updates its checks let it merge automatically. The [shared preset](../default.json) owns the baseline rules and their reasons.
-
-Renovate reads the preset from the default branch. A change here reaches every repository that extends it on its next Renovate run.
+To require review without splitting the batch, set `automerge: false` for the package and leave `groupName` unset.
 
 Because this repository is named `renovate-config`, Renovate's [organization-level onboarding](https://docs.renovatebot.com/config-presets/#grouporganization-level-presets) suggests it to new Entwining repositories as `local>Entwining/renovate-config`. That reference resolves to the same file as `github>Entwining/renovate-config`.
 

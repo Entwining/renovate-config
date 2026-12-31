@@ -1,53 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:best-practices", "schedule:weekly", "customManagers:githubActionsVersions"],
+  "extends": ["config:best-practices", "group:all", "schedule:weekly", "customManagers:githubActionsVersions"],
   "timezone": "Asia/Singapore",
-  "description": [
-    "platformAutomerge stays false so Renovate waits for all PR checks, including those GitHub doesn't require.",
-    "Major updates are not automerged; a repository lists a dependency whose major it may automerge, with the check that exercises it."
-  ],
+  "description": "Renovate waits for all PR checks, including those GitHub doesn't require, when platformAutomerge is false.",
   "platformAutomerge": false,
   "lockFileMaintenance": { "automerge": true },
   "packageRules": [
     {
-      "description": "Non-major updates rarely need changes of their own, so they share one pull request instead of opening one each; pin and digest updates join it because config:best-practices pins actions and Docker images to digests.",
       "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
-      "groupName": "Routine dependencies",
       "automerge": true
     },
     {
-      "description": "The versioning can still mark a minor or patch update breaking, as npm does for any 0.x or prerelease update and Cargo for a 0.x minor. It leaves the routine group, which it would stop from automerging; a group of its own below takes it back and waits for review with it. TODO: until renovatebot/renovate#47102 is released, Renovate's GitHub Actions versioning marks no update breaking, so an action's 0.x minor still joins the routine group; remove this note once it is.",
+      "description": "npm 0.x patches and Cargo 0.x minors can break callers. Renovate misses breaking GitHub Actions updates until renovatebot/renovate#47102 ships.",
       "matchUpdateTypes": ["minor", "patch"],
       "matchIsBreaking": true,
-      "groupName": null,
       "automerge": false
-    },
-    {
-      "description": "A 0.x crate's compatible patch and breaking minor share one update bucket, so a pending breaking minor would hide the patch; separated, 0.x patches get a second routine pull request on a patch- branch. This must not match on update type, because the bucket is chosen before the update type exists, and it matches the crate datasource so that crates pinned outside Cargo.toml, such as CI tools, are covered too. The pattern skips a leading = or ^, which the requirement carries when no lockfile records the version.",
-      "matchDatasources": ["crate"],
-      "matchCurrentVersion": "/^\\D*0\\./",
-      "separateMinorPatch": true
-    },
-    {
-      "description": "Lint and format releases change what the checks report, so their fix commits land in one pull request.",
-      "extends": ["packages:linters"],
-      "matchPackageNames": ["oxfmt"],
-      "groupName": "Linters"
-    },
-    {
-      "description": "TypeScript minor releases can add type errors.",
-      "matchPackageNames": ["typescript"],
-      "groupName": "TypeScript"
-    },
-    {
-      "description": "setup-bun installs the packageManager Bun version, so a Bun update changes the runtime the checks use; @types/bun follows Bun's version numbers.",
-      "matchPackageNames": ["bun", "@types/bun"],
-      "groupName": "Bun"
-    },
-    {
-      "description": "Each Pi release pins its other @earendil-works packages to the same version.",
-      "matchPackageNames": ["@earendil-works/**"],
-      "groupName": "Pi"
     },
     {
       "description": "Wait a week before proposing a release, so a compromised or yanked version can be reported first. A rule rather than a top-level setting, so it overrides the three-day npm rule config:best-practices adds.",
